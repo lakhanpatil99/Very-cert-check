@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AlgoMania · Certificate verification</title>
+<meta name="claude:search" content="Preview of a redesigned AlgoMania certificate verification page in brand orange, deep green and cream. A floating holographic 3D credential card with a faceted hexagon emblem tilts with touch. Tabs switch between Bronze, Silver, Gold competition tiers, a webinar certificate and an internship certificate, with a tier ladder and unlockable detail tiles.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--or:#f15a29;--gr:#1f4d3a;--bg:#fbf8f1;--ink:#1c1712;--mute:#6a6258;--card:#fff;--line:#e8dfd0;--glow:rgba(241,90,41,.28);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a15;--ink:#f6efe3;--mute:#a4b3aa;--card:#16251e;--line:#27402f;--glow:rgba(241,90,41,.3)}}
+:root[data-theme="dark"]{--bg:#0f1a15;--ink:#f6efe3;--mute:#a4b3aa;--card:#16251e;--line:#27402f;--glow:rgba(241,90,41,.3)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;overflow-x:hidden;background-image:radial-gradient(circle at 50% 0,var(--glow),transparent 50%)}
+.top{background:var(--or);color:#fff;padding:12px 18px;font:700 22px Georgia,serif;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.top span{font:700 11px "Trebuchet MS",sans-serif;letter-spacing:.1em;opacity:.9}
+main{max-width:560px;margin:0 auto;padding:20px 18px 60px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.tabs button{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 13px "Trebuchet MS",sans-serif;padding:9px 14px;border-radius:99px;box-shadow:0 3px 0 var(--line);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--gr);border-color:var(--gr);color:#fff;box-shadow:0 3px 0 #0e2b1f}
+.tabs button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+h1{font-family:Georgia,serif;font-size:clamp(28px,8vw,40px);line-height:1.1;margin:10px 0 4px}
+.sub{color:var(--mute);margin:0}
+.stage{perspective:1000px;display:grid;place-items:center;height:270px;position:relative;touch-action:pan-y}
+.card{position:relative;width:min(88vw,330px);aspect-ratio:1.62;transform-style:preserve-3d;animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotateY(-16deg) rotateX(6deg) translateY(0)}50%{transform:rotateY(16deg) rotateX(-3deg) translateY(-10px)}}
+.bg{position:absolute;inset:0;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 50px -18px rgba(0,0,0,.6),0 0 60px -10px var(--a2);
+background:radial-gradient(circle at 22% 30%,color-mix(in srgb,var(--a2) 55%,transparent),transparent 55%),repeating-linear-gradient(60deg,rgba(255,255,255,.05) 0 1px,transparent 1px 18px),repeating-linear-gradient(-60deg,rgba(255,255,255,.05) 0 1px,transparent 1px 18px),linear-gradient(145deg,#14301f,#0a1410 60%,#1c120a)}
+.bg::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 15%,rgba(255,120,60,.6),rgba(255,230,120,.55),rgba(90,255,180,.55),rgba(100,170,255,.55),rgba(190,110,255,.55),transparent 85%);background-size:260% 100%;mix-blend-mode:color-dodge;opacity:.5;animation:foil 5s ease-in-out infinite alternate}
+@keyframes foil{from{background-position:0 0}to{background-position:100% 0}}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,25%) var(--gy,15%),rgba(255,255,255,.4),transparent 45%);mix-blend-mode:soft-light}
+.em{position:absolute;left:5%;top:50%;width:40%;transform:translateY(-50%) translateZ(55px);filter:drop-shadow(0 12px 14px rgba(0,0,0,.5)) drop-shadow(0 0 14px var(--a2))}
+.em svg{width:100%;display:block}
+.ring{transform-origin:60px 60px;animation:rot 18s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.tx{position:absolute;left:49%;right:5%;top:20%;color:#fff;transform:translateZ(32px)}
+.tx small{display:block;font-size:10px;letter-spacing:.14em;color:var(--a1);font-weight:800}
+.tx b{display:block;font:700 21px/1.15 Georgia,serif;margin-top:6px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.tx i{display:block;font-style:normal;font-size:11px;opacity:.75;margin-top:6px}
+.bt{position:absolute;left:5%;right:5%;bottom:8%;display:flex;align-items:center;gap:8px;color:#fff;transform:translateZ(24px)}
+.chip2{width:30px;height:22px;border-radius:5px;background:linear-gradient(135deg,var(--a1),var(--a3));box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.bt code{font:700 11px ui-monospace,Menlo,monospace;opacity:.85}
+.ok{margin-left:auto;background:#1fae6e;color:#fff;font-weight:900;font-size:10px;padding:5px 10px;border-radius:99px;box-shadow:0 0 14px #1fae6e}
+.floor{width:230px;height:22px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.4),var(--glow) 45%,transparent 72%);margin:-18px auto 16px;animation:pl 7s ease-in-out infinite}
+@keyframes pl{50%{transform:scaleX(.8)}}
+.sp{position:absolute;color:#fff;text-shadow:0 0 10px var(--a1),0 0 22px var(--a2);animation:tw 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.lad{display:flex;align-items:center;justify-content:center;margin:0 0 18px}
+.lad .n{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;text-align:center;font:900 10px/1.1 "Trebuchet MS",sans-serif;border:2px solid var(--line);background:var(--card);color:var(--mute);box-shadow:0 4px 0 var(--line);transform:rotate(45deg)}
+.lad .n span{transform:rotate(-45deg);display:block}
+.lad .n.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 4px 0 var(--c3),0 0 18px var(--c2)}
+.lad .n.cur{animation:cur 1.6s ease-in-out infinite}@keyframes cur{50%{transform:rotate(45deg) scale(1.15)}}
+.lad .l{width:34px;height:5px;border-radius:3px;background:var(--line);margin:0 6px}.lad .l.on{background:var(--or)}
+.status{display:flex;gap:12px;align-items:center;padding:15px;border-radius:20px;background:linear-gradient(135deg,#17623f,#1fae6e);color:#fff;box-shadow:0 7px 0 #0e3d29,0 18px 30px -8px rgba(31,174,110,.5)}
+.tick{width:46px;height:46px;border-radius:50%;background:#fff;color:#17623f;font-size:26px;font-weight:900;display:grid;place-items:center;flex:none;animation:pop .7s cubic-bezier(.2,1.7,.4,1) both}
+@keyframes pop{from{transform:scale(0)}}
+.status small{display:block;font-size:11px;letter-spacing:.1em;opacity:.9}.status strong{font-size:18px}
+.valid{margin-left:auto;background:#fff;color:#17623f;font-weight:900;font-size:12px;padding:6px 12px;border-radius:99px}
+.who{margin:24px 0 14px}.who small{color:var(--mute);font-size:12px;letter-spacing:.08em}
+.who h2{font-family:Georgia,serif;font-size:34px;margin:4px 0}.who p{margin:0;color:var(--or);font-weight:800}
+.id{padding:14px 16px;border:2px dashed var(--or);border-radius:16px;background:var(--card);margin-bottom:16px}
+.id small{color:var(--mute);font-size:11px;letter-spacing:.08em}
+.id code{display:block;margin-top:4px;font:700 13px/1.5 ui-monospace,Menlo,monospace;word-break:break-all;color:var(--gr)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .id code{color:#6fe0a8}}
+:root[data-theme="dark"] .id code{color:#6fe0a8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 5px 0 var(--line);opacity:0;transform:translateY(14px) scale(.96);transition:transform .12s,box-shadow .12s}
+.tile.on{animation:unlock .5s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes unlock{to{opacity:1;transform:none}}
+.tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.tile.wide{grid-column:1/-1}
+.tile small{font-size:11px;letter-spacing:.08em;color:var(--mute);display:block;margin-bottom:6px}
+.tile b{font-size:16px;line-height:1.3}.big{font:900 38px/1 Georgia,serif;color:var(--or)}
+.bars{display:flex;gap:6px;height:10px;margin-top:8px}.bars i{border-radius:9px}
+.leg{display:flex;justify-content:space-between;font-size:12px;margin-top:6px;color:var(--mute)}
+.chip{display:inline-block;margin:3px 4px 0 0;padding:5px 10px;border-radius:99px;background:var(--line);font-weight:700;font-size:13px}
+.chip.h{background:#e5484d;color:#fff}.chip.m{background:#f2a33a;color:#2a1a00}.chip.g{background:var(--gr);color:#fff}
+.foot{margin-top:22px;text-align:center;color:var(--mute);font-size:13px}
+.foot a{display:inline-block;margin-top:12px;padding:13px 22px;border-radius:14px;background:var(--or);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 5px 0 #a93a14}
+.foot a:focus-visible{outline:3px solid var(--gr);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="top">AlgoMania <span>CREDENTIAL REGISTRY</span></div>
+<main>
+<div class="tabs" role="tablist" id="tabs"></div>
+<h1>Certificate verification</h1>
+<p class="sub">Drag the card to tilt it. Tap to flip it.</p>
+<div class="stage" id="stage"><div class="card" id="c">
+<div class="bg"></div>
+<div class="em"><svg viewBox="0 0 120 120" aria-hidden="true"><defs>
+<linearGradient id="hx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset=".5" style="stop-color:var(--a2)"/><stop offset="1" style="stop-color:var(--a3)"/></linearGradient>
+<linearGradient id="hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2b23"/><stop offset="1" stop-color="#070d0a"/></linearGradient>
+<linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs>
+<circle class="ring" cx="60" cy="60" r="57" fill="none" style="stroke:var(--a1)" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round"/>
+<polygon points="60,8 106,34 106,86 60,112 14,86 14,34" fill="url(#hx)"/>
+<polygon points="60,20 96,40 96,80 60,100 24,80 24,40" fill="url(#hi)"/>
+<g stroke="#fff" stroke-opacity=".12"><path d="M60 60L60 20M60 60L96 40M60 60L96 80M60 60L60 100M60 60L24 80M60 60L24 40"/></g>
+<polygon points="60,8 106,34 60,58 14,34" fill="#fff" opacity=".22"/>
+<text id="mb" x="60" y="67" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="34" fill="url(#tg)"></text>
+<text id="ms" x="60" y="84" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-weight="800" font-size="8" letter-spacing="1.6" style="fill:var(--a1)"></text></svg></div>
+<div class="tx"><small id="ck"></small><b>Lakhansing Patil</b><i>Verified credential</i></div>
+<div class="bt"><div class="chip2"></div><code id="ci"></code><span class="ok">✓ VALID</span></div>
+</div></div>
+<div class="floor"></div>
+<div class="lad" id="lad"></div>
+<div class="status"><div class="tick">✓</div><div><small>REGISTRY STATUS: AUTHENTIC</small><strong>Verified AlgoMania credential</strong></div><span class="valid">VALID</span></div>
+<div class="who"><small>THIS CREDENTIAL IS ISSUED TO</small><h2>Lakhansing Patil</h2><p id="ttl"></p></div>
+<div class="id"><small>CREDENTIAL ID</small><code id="cid"></code></div>
+<div class="grid" id="grid"></div>
+<div class="foot">Public verification record. Candidate contact and payment details are not displayed.<br><a href="#top">Verify another credential</a></div>
+</main>
+<script>
+var P={bronze:['#ffc89a','#e07a2f','#7a3410'],silver:['#f5f8fb','#aab6c4','#5b6878'],gold:['#fff0b0','#f0b92c','#8a5a00'],webinar:['#8be8b8','#1fae6e','#0e4d33'],intern:['#ffb995','#f15a29','#8a2d0a']};
+function comp(k,n,tier,id,easy,med,hard,days,hp){return{k:k,tab:tier+' · '+n,big:n,lab:'SOLVED',kind:'COMPETITION · '+tier.toUpperCase(),ttl:'Competition Achievement: '+tier+' Tier',id:id,t:[
+['','VERIFIED MILESTONE','<div class="big">'+n+'</div><b>unique accepted problems</b>'],
+['','ISSUE DATE','<b>17 November 2026</b><br><small style="margin-top:8px">ISSUED BY</small><b>Founder, AlgoMania</b>'],
+['wide','DIFFICULTY BREAKDOWN','<div class="bars"><i style="flex:'+easy+';background:#1fae6e"></i><i style="flex:'+med+';background:#f2a33a"></i><i style="flex:'+hard+';background:#e5484d"></i></div><div class="leg"><span>Easy '+easy+'</span><span>Medium '+med+'</span><span>Hard '+hard+'</span></div>'],
+['','ACTIVE SOLVE WINDOW','<b>'+days+'</b>'],
+['','ACCEPTANCE','<div class="big">100%</div><b>JavaScript</b>'],
+['wide','TOP TOPICS COVERED','<span class="chip g">Strings</span><span class="chip g">Arrays</span><span class="chip g">Hashing</span>'],
+['wide','HARDEST PROBLEMS SOLVED',hp]]}}
+var D=[
+comp('bronze',20,'Bronze','ALG-CMP-BR-2026-B400DC6F31B20D9776DA8A9D1B10DE74',11,8,1,'17 Nov 2026 · 1 active day','<span class="chip h">Minimum Window Substring (H)</span><span class="chip m">Palindromic Substrings (M)</span><span class="chip m">Zigzag Conversion (M)</span>'),
+comp('silver',50,'Silver','ALG-CMP-SV-2026-7F31A9C0D2B84E65A1C3908BE5D27F10',24,21,5,'12 Nov – 17 Dec 2026 · 9 active days','<span class="chip h">Trapping Rain Water (H)</span><span class="chip h">Word Ladder (H)</span><span class="chip m">LRU Cache (M)</span>'),
+comp('gold',100,'Gold','ALG-CMP-GD-2026-0C94E7B1A58D36F2E9170B4C8A5D2E63',42,44,14,'1 Oct – 17 Dec 2026 · 31 active days','<span class="chip h">Median of Two Sorted Arrays (H)</span><span class="chip h">Serialize Binary Tree (H)</span><span class="chip h">Regex Matching (H)</span>'),
+{k:'webinar',tab:'Webinar',big:'LIVE',lab:'WEBINAR',kind:'WEBINAR CERTIFICATE',ttl:'Webinar Participation Certificate',id:'ALG-WEB-2026-3A7D90E4B16C5F28D0A49E7B1C3582FA',t:[
+['wide','WEBINAR TITLE','<b style="font-size:20px">Mastering the Sliding Window Pattern</b>'],
+['','EVENT DATE','<b>10 December 2026</b>'],['','DURATION','<div class="big">90</div><b>minutes</b>'],
+['','HOST','<b>Founder, AlgoMania</b>'],['','ATTENDANCE','<div class="big">100%</div><b>full session</b>'],
+['wide','SKILLS COVERED','<span class="chip g">Sliding Window</span><span class="chip g">Two Pointers</span><span class="chip g">Strings</span>']]},
+{k:'intern',tab:'Internship',big:'INT',lab:'INTERN',kind:'INTERNSHIP COMPLETION',ttl:'Internship Completion Certificate',id:'ALG-INT-2026-9E15C7A4F0B382D6E1A97C45B03D8F21',t:[
+['wide','ROLE','<b style="font-size:20px">Algorithm Engineering Intern</b>'],
+['','DURATION','<div class="big">8</div><b>weeks</b>'],['','PROJECTS DELIVERED','<div class="big">4</div><b>shipped</b>'],
+['','ISSUE DATE','<b>17 December 2026</b>'],['','ISSUED BY','<b>Founder, AlgoMania</b>'],
+['wide','SKILLS DEMONSTRATED','<span class="chip g">JavaScript</span><span class="chip g">Data Structures</span><span class="chip g">Visualization</span><span class="chip g">Code Review</span>']]}
+];
+var tabs=document.getElementById('tabs'),c=document.getElementById('c'),s=document.getElementById('stage'),lad=document.getElementById('lad');
+var T=[['Bronze',20,'bronze'],['Silver',50,'silver'],['Gold',100,'gold']];
+function show(i){var d=D[i],p=P[d.k];
+c.style.cssText='--a1:'+p[0]+';--a2:'+p[1]+';--a3:'+p[2];
+var mb=document.getElementById('mb');mb.textContent=d.big;mb.setAttribute('font-size',d.big.length>3?24:d.big.length>2?30:34);
+document.getElementById('ms').textContent=d.lab;document.getElementById('ck').textContent=d.kind;document.getElementById('ci').textContent='ID …'+d.id.slice(-8);
+document.getElementById('ttl').textContent=d.ttl;document.getElementById('cid').textContent=d.id;
+if(i<3){lad.style.display='flex';lad.innerHTML=T.map(function(t,j){var q=P[t[2]],on=j<=i,h='<div class="n'+(on?' on':'')+(j===i?' cur':'')+'" style="--c1:'+q[0]+';--c2:'+q[1]+';--c3:'+q[2]+'"><span>'+t[0]+'<br>'+t[1]+'</span></div>';return j<2?h+'<div class="l'+(j<i?' on':'')+'"></div>':h}).join('')}else lad.style.display='none';
+var g=document.getElementById('grid');g.innerHTML=d.t.map(function(x){return '<div class="tile '+x[0]+'"><small>'+x[1]+'</small>'+x[2]+'</div>'}).join('');
+g.querySelectorAll('.tile').forEach(function(t,j){setTimeout(function(){t.classList.add('on')},120+j*110)});
+Array.prototype.forEach.call(tabs.children,function(b,j){b.setAttribute('aria-selected',j===i)})}
+D.forEach(function(d,i){var b=document.createElement('button');b.setAttribute('role','tab');b.textContent=d.tab;b.onclick=function(){show(i)};tabs.appendChild(b)});
+s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.animation='none';c.style.transform='rotateY('+x*50+'deg) rotateX('+(-y*40)+'deg)';c.style.setProperty('--gx',(50+x*100)+'%');c.style.setProperty('--gy',(50+y*100)+'%')});
+s.addEventListener('pointerleave',function(){c.style.transform='';c.style.animation=''});
+s.addEventListener('click',function(){c.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(360deg)'}],{duration:1100,easing:'cubic-bezier(.2,.8,.2,1)'})});
+for(var k=0;k<8;k++){var sp=document.createElement('span');sp.className='sp';sp.textContent='✦';sp.style.cssText='left:'+(4+Math.random()*92)+'%;top:'+(6+Math.random()*80)+'%;font-size:'+(10+Math.random()*10)+'px;animation-delay:'+(Math.random()*2.4)+'s';s.appendChild(sp)}
+show(0);
+</script>
+</body>
+</html>
